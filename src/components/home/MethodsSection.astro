@@ -1,32 +1,31 @@
 ---
 import Icon from '@/components/Icon.astro';
-import { company, insuranceNote } from '@/lib/data';
 
 const methods = [
-  { name: 'Akoestisch', icon: 'waves', desc: 'Luistert naar het lekgeluid in leidingen en wanden.' },
-  { name: 'Drukproef', icon: 'gauge', desc: 'Test leidingen onder druk om het verliespunt te vinden.' },
-  { name: 'Endoscopie / Camera', icon: 'camera', desc: 'Kijkt via een kleine camera door kanalen en holle ruimtes.' },
-  { name: 'Infrarood', icon: 'thermometer', desc: 'Maakt temperatuurverschillen zichtbaar die lekkages verraden.' },
-  { name: 'Kleurstof', icon: 'droplet', desc: 'Kleurt het water zodat de route zichtbaar wordt.' },
-  { name: 'Rookproef', icon: 'wind', desc: 'Brengt rook in het systeem om kleine lekken te vinden.' },
-  { name: 'Traceergas', icon: 'search', desc: 'Volgt een spoor van gas om lekkende plekken te lokaliseren.' },
-  { name: 'Ultrasoon', icon: 'zap', desc: 'Detecteert geluid van ontsnappend water of gas.' },
-  { name: 'Vochtmeting', icon: 'droplet', desc: 'Meet vochtgehalte in muren, vloeren en plafonds.' },
+  { name: 'Vochtmeting', icon: 'droplet', desc: 'Meet het vochtgehalte in muren, vloeren en plafonds om de omvang in kaart te brengen.' },
+  { name: 'Infrarood / Thermografie', icon: 'thermometer', desc: 'Maakt temperatuurverschillen zichtbaar die een verborgen lekkage verraden.' },
+  { name: 'Akoestisch onderzoek', icon: 'waves', desc: 'Vangt het geluid van ontsnappend water op in leidingen en wanden.' },
+  { name: 'Drukmeting', icon: 'gauge', desc: 'Test leidingen onder druk om waterverlies en het verliespunt vast te stellen.' },
+  { name: 'Traceergas', icon: 'search', desc: 'Volgt een spoor van gas door de leiding tot de exacte lekkageplek.' },
+  { name: 'Ultrasoon', icon: 'zap', desc: 'Detecteert de hoge tonen van water of gas dat door een klein lek ontsnapt.' },
+  { name: 'Endoscopie / Camera', icon: 'camera', desc: 'Kijkt via een kleine opening in holle ruimtes en achter afwerkingen.' },
+  { name: 'Kleurstofonderzoek', icon: 'droplet', desc: 'Kleurt het water zodat de route door afvoeren en constructies zichtbaar wordt.' },
+  { name: 'Rookproef', icon: 'wind', desc: 'Brengt rook in het leidingnet om moeilijk vindbare lekpunten te lokaliseren.' },
 ];
 ---
 
 <section class="bg-white py-20" id="methodes">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto mb-12 max-w-2xl text-center">
-      <span class="mb-4 inline-flex rounded-full bg-brand-tint px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary">Detectiemethoden</span>
-      <h2 class="text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Non-destructief de bron vinden</h2>
-      <p class="mt-4 text-base leading-relaxed text-ink-muted">Wij kiezen per situatie de methode die het snelst en met de minste schade de oorzaak aanwijst.</p>
+      <span class="mb-4 inline-flex rounded-full bg-accent-tint px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">Onderzoeksmethoden</span>
+      <h2 class="text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Zo vinden wij de bron van de lekkage</h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">Elke lekkage vraagt om een eigen aanpak. Wij kiezen de methode die in uw situatie het snelst de oorzaak aanwijst, zonder de woning open te breken.</p>
     </div>
 
     <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {methods.map((method) => (
-        <li class="group flex gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary hover:shadow-lg">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-primary transition-transform duration-300 group-hover:scale-110">
+        <li class="group flex gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-lg">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-tint text-accent transition-transform duration-300 group-hover:scale-110">
             <Icon name={method.icon} class="h-6 w-6" />
           </span>
           <div>

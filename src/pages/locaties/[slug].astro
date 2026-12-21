@@ -2,10 +2,8 @@
 import ServicePageLayout from '@/layouts/ServicePageLayout.astro';
 import Icon from '@/components/Icon.astro';
 import ContentSections from '@/components/ContentSections.astro';
-import { company, locations, services } from '@/lib/data';
+import { locations, services, company } from '@/lib/data';
 import { locationContent } from '@/lib/content/locations';
-
-const companyName = company.name;
 
 export function getStaticPaths() {
   return locations.map((location) => ({ params: { slug: location.slug }, props: { location } }));
@@ -17,8 +15,8 @@ const popularServices = services.filter((service) => ['algemene-waterlekkage', '
 ---
 
 <ServicePageLayout
-  title={`Lekdetectie ${location.name} | ${companyName}`}
-  description={`Lekdetectie in ${location.name} zonder onnodig breekwerk. Vast tarief van €395,- excl. btw, inclusief erkend verzekeringsrapport.`}
+  title={`Lekdetectie ${location.name} | Spoed Lekdetectie Rotterdam`}
+  description={location.seoDescription}
   eyebrow="Werkgebied"
   h1={`Lekdetectie in ${location.name}`}
   intro={location.intro}
@@ -53,9 +51,9 @@ const popularServices = services.filter((service) => ['algemene-waterlekkage', '
   <section class="rounded-2xl bg-brand-dark p-8 text-white">
     <h2 class="text-xl font-bold">Direct contact voor {location.name}</h2>
     <p class="mt-3 text-sm leading-relaxed text-slate-300">
-      Bel ons op werkdagen tussen 08:00 en 18:00 of vul het formulier in. Voor een gasgeur belt u eerst 112 en verlaat u de woning.
+      Bel tijdens openingstijden voor de actuele beschikbaarheid in {location.name} en omgeving, of vul het formulier in. Voor een gasgeur belt u eerst 112 en verlaat u de woning.
     </p>
-    <a href={company.phoneLink} class="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-brand-dark transition-colors hover:bg-accent-dark">
+    <a href={company.phoneLink} class="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-accent-dark">
       <Icon name="phone" class="h-4 w-4" />
       {company.phone}
     </a>

@@ -1,9 +1,11 @@
 export const siteConfig = {
-  domain: 'https://www.lekkage-opsporen-rotterdam.nl',
-  clientId: 'lekkage-opsporen-rotterdam',
-  companyName: 'Lekkage Opsporen Rotterdam',
+  domain: 'https://www.spoedlekdetectierotterdam.nl',
+  clientId: 'spoedlekdetectierotterdam',
+  companyName: 'Spoed Lekdetectie Rotterdam',
   wordmarkBreakAfter: 2,
-  publicEmail: 'info@lekkage-opsporen-rotterdam.nl',
+  publicEmail: 'info@spoedlekdetectierotterdam.nl',
   portalUrl: 'https://lekdetectie.leadswebdashagency.nl/api/leads',
-  portalUrls: ['https://lekdetectie.leadswebdashagency.nl/api/leads'],
+  portalUrls: [
+    'https://lekdetectie.leadswebdashagency.nl/api/leads'
+  ],
 };

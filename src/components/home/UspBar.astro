@@ -2,10 +2,10 @@
 import Icon from '@/components/Icon.astro';
 
 const usps = [
-  { icon: 'shield', title: '100% Schadevrij', text: 'Geen hak of breekwerk' },
-  { icon: 'zap', title: 'Binnen 24u', text: 'Snel ter plaatse' },
-  { icon: 'file', title: 'Erkend Rapport', text: 'Geaccepteerd door verzekeraars' },
-  { icon: 'microscope', title: 'Geavanceerde Tech', text: 'Professionele apparatuur' },
+  { icon: 'zap', title: 'Spoed mogelijk', text: 'Bel voor de actuele beschikbaarheid' },
+  { icon: 'shield', title: 'Gericht onderzoek', text: 'Geen onnodig breekwerk' },
+  { icon: 'file', title: 'Technisch rapport', text: 'Met foto\u2019s, bruikbaar voor de verzekeraar' },
+  { icon: 'microscope', title: 'Professionele metingen', text: 'Infrarood, traceergas en ultrasoon' },
 ];
 ---
 
@@ -18,7 +18,7 @@ const usps = [
         </span>
         <span class="flex flex-col">
           <span class="text-sm font-bold leading-tight text-white">{usp.title}</span>
-          <span class="mt-1 text-sm leading-snug text-blue-100">{usp.text}</span>
+          <span class="mt-1 text-sm leading-snug text-slate-200">{usp.text}</span>
         </span>
       </li>
     ))}

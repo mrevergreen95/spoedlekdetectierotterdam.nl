@@ -1,24 +1,121 @@
+---
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+const methods = ['Infrarood', 'Traceergas', 'Ultrasoon', 'Endoscopie'];
+
+const situations = [
+  {
+    title: 'Er komt nu water uit het plafond',
+    points: [
+      'De plek waar het water zichtbaar wordt',
+      'De hoeveelheid water',
+      'Veranderingen in de afgelopen minuten',
+      'De ruimte boven de lekkage',
+      'Eventuele betrokken bovenburen',
+      'Welke informatie handig is voor telefonisch overleg',
+    ],
+    link: { href: '/diensten/muren-plafonds', label: 'Meer over lekkages in muren en plafonds' },
+    cta: { href: company.phoneLink, label: 'Bel voor beschikbaarheid', phone: true },
+  },
+  {
+    title: 'De vochtplek wordt steeds groter',
+    points: [
+      'Het tijdstip van de eerste constatering',
+      'De uitbreiding van de vochtplek',
+      'Samenhang met regen',
+      'Samenhang met watergebruik',
+      'Foto\u2019s van de ontwikkeling',
+      'De waarde van een professionele vochtmeting',
+    ],
+    link: { href: '/diensten/algemene-waterlekkage', label: 'Meer over algemene waterlekkage' },
+    cta: { href: '#woningcheck', label: 'Wijs de plek aan', phone: false },
+  },
+  {
+    title: 'De lekkage komt regelmatig terug',
+    points: [
+      'Het moment waarop de lekkage terugkeert',
+      'Eerder uitgevoerde reparaties',
+      'Gebruik van douche of cv',
+      'Weersomstandigheden',
+      'Beschikbare foto\u2019s',
+      'De meerwaarde van gericht onderzoek',
+    ],
+    link: { href: '/diensten/second-opinion-lekkage', label: 'Meer over second opinion' },
+    cta: { href: '#woningcheck', label: 'Onderzoek aanvragen', phone: false },
+  },
+];
+---
+
 <section class="bg-brand-dark py-20 text-white">
-  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
     <div>
-      <span class="mb-4 inline-flex rounded-full bg-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent">Stop!</span>
-      <h2 class="text-3xl font-extrabold leading-[1.2] sm:text-4xl">Voorkom onnodig breekwerk</h2>
+      <span class="mb-4 inline-flex rounded-full bg-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-bright">Lekkage ontdekt?</span>
+      <h2 class="text-3xl font-extrabold leading-[1.2] sm:text-4xl">Wat gebeurt er op dit moment?</h2>
       <p class="mt-6 text-base leading-relaxed text-slate-300">
-        Aannemers breken vaak onnodig open, en dat kost duizenden euro's extra. Wij vinden de bron van het lek met infrarood, traceergas, ultrasone meting en endoscopie, zonder hak- en breekwerk.
+        De manier waarop een lekkage zichtbaar wordt, geeft belangrijke aanwijzingen voor het onderzoek. Kies hieronder de situatie die het beste bij uw melding past.
       </p>
-      <p class="mt-4 text-base leading-relaxed text-slate-300">
-        Zo weet u eerst waar het probleem zit, en pas daarna welke herstelling nodig is.
+      <div class="mt-8 flex flex-col gap-4">
+        {situations.map((situation) => (
+          <details class="group rounded-2xl border border-white/10 bg-white/5 transition-colors open:bg-white/10">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-bold text-white">
+              {situation.title}
+              <Icon name="chevronDown" class="h-5 w-5 shrink-0 text-accent-bright transition-transform duration-300 group-open:rotate-180" />
+            </summary>
+            <div class="px-5 pb-5">
+              <p class="text-sm font-semibold uppercase tracking-wide text-slate-400">Bespreek:</p>
+              <ul class="mt-3 flex flex-col gap-2">
+                {situation.points.map((point) => (
+                  <li class="flex items-start gap-3 text-sm leading-relaxed text-slate-200">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-bright"></span>
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <a
+                  href={situation.cta.href}
+                  class:list={[
+                    'inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all',
+                    situation.cta.phone ? 'bg-accent text-white hover:bg-accent-dark' : 'bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20',
+                  ]}
+                  {...(situation.cta.phone ? {} : {})}
+                >
+                  {!situation.cta.phone && <Icon name="mapPin" class="h-4 w-4" />}
+                  {situation.cta.label}
+                </a>
+                <a href={situation.link.href} class="text-sm font-semibold text-accent-bright underline-offset-4 transition-colors hover:text-white hover:underline">
+                  {situation.link.label}
+                </a>
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p class="mt-8 text-sm leading-relaxed text-slate-400">
+        Professionele lekdetectie onderzoekt de oorzaak van de lekkage. Eventueel noodherstel of herstelwerk wordt daarna apart afgestemd. Bij direct levensgevaar belt u altijd eerst 112. Bij gaslucht verlaat u de woning en gebruikt u geen elektrische schakelaars.
       </p>
     </div>
 
-    <ul class="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
-      {['Infrarood', 'Traceergas', 'Ultrasoon', 'Endoscopie'].map((method) => (
-        <li class="flex items-center gap-4">
-          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"></span>
-          <span class="text-base font-bold text-white">{method}</span>
-          <span class="ml-auto text-sm text-slate-400">zonder breekwerk</span>
-        </li>
-      ))}
-    </ul>
+    <div class="flex flex-col gap-6">
+      <ul class="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
+        {methods.map((method) => (
+          <li class="flex items-center gap-4">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"></span>
+            <span class="text-base font-bold text-white">{method}</span>
+            <span class="ml-auto text-sm text-slate-400">zonder breekwerk</span>
+          </li>
+        ))}
+      </ul>
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-white">Voorkom dat de schade groter wordt</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          Hoe langer water door een constructie loopt, hoe groter de gevolgschade voor vloeren, plafonds en aansluitende woningen. Door de bron gericht te laten onderzoeken, weet u waar het herstel nodig is en wat u nodig heeft voor de schadeafhandeling.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          Bel tijdens openingstijden voor de actuele beschikbaarheid. Een afspraak is definitief na bevestiging.
+        </p>
+      </div>
+    </div>
   </div>
 </section>

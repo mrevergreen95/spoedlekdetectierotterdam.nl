@@ -5,8 +5,6 @@ import ContentSections from '@/components/ContentSections.astro';
 import { company, serviceCategories, services } from '@/lib/data';
 import { serviceContent } from '@/lib/content/services';
 
-const companyName = company.name;
-
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
@@ -23,8 +21,8 @@ const steps = [
 ---
 
 <ServicePageLayout
-  title={`${service.name} in Rotterdam | ${companyName}`}
-  description={`${service.name} in Rotterdam en omgeving. Niet-destructief onderzoek, vast tarief van €395,- excl. btw en een erkend verzekeringsrapport.`}
+  title={service.seoTitle}
+  description={service.seoDescription}
   eyebrow={category?.name ?? 'Diensten'}
   h1={service.name}
   intro={service.intro}
@@ -37,7 +35,7 @@ const steps = [
   faqs={content.faqs}
 >
   <section>
-    <h2 class="text-2xl font-extrabold text-ink sm:text-3xl">Zo pakken wij {service.name.toLowerCase()} aan</h2>
+    <h2 class="text-2xl font-extrabold text-ink sm:text-3xl">Zo verloopt het lekonderzoek</h2>
     <ol class="mt-8 flex flex-col gap-6">
       {steps.map((step, index) => (
         <li class="flex gap-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm">
