@@ -36,14 +36,7 @@ const inclusions = ['3 uur lekdetectie', 'Vochtmeting', 'Erkend verzekeringsrapp
           </li>
         ))}
       </ul>
-      <button
-        type="button"
-        class="relative mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-dark"
-        onclick={`window.location.href='${company.phoneLink}'`}
-      >
-        <Icon name="phone" class="h-4 w-4" />
-        Bel voor beschikbaarheid: {company.phone}
-      </button>
+      <a href="/#lek-aanvraag" data-request-leak class="relative mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-base font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-dark">Lekdetectie aanvragen</a>
     </div>
   </div>
 </section>

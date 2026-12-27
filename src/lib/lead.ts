@@ -37,7 +37,7 @@ export async function sendLead({ leadType, fields, answers = {}, photos = [], le
 
   const response = await fetch(company.webhook, {
     method: 'POST',
-    signal: leadType === 'whatsapp' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
+    signal: ['whatsapp', 'terugbelverzoek'].includes(leadType) && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });

@@ -1,20 +1,19 @@
 ---
 import Icon from '@/components/Icon.astro';
-import { company } from '@/lib/data';
 ---
 
 <div class="mobile-call-bar fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[9998] md:hidden">
   <a
-    href={company.phoneLink}
+    href="/#lek-aanvraag" data-request-leak
     class="group flex w-full items-center gap-4 rounded-2xl bg-accent p-3 pr-4 text-brand-dark shadow-2xl ring-1 ring-black/10 transition-transform duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/50"
   >
     <span class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-accent">
       <span class="absolute inset-0 rounded-xl bg-brand-dark motion-safe:animate-ping opacity-30"></span>
-      <Icon name="phone" class="relative h-5 w-5" />
+      <Icon name="arrowRight" class="relative h-5 w-5" />
     </span>
     <span class="flex min-w-0 flex-1 flex-col">
-      <span class="text-sm font-extrabold uppercase tracking-wide">Bel direct een specialist</span>
-      <span class="truncate text-xs font-semibold text-brand-dark/80">{company.phone}</span>
+      <span class="text-sm font-extrabold uppercase tracking-wide">Lekdetectie aanvragen</span>
+      <span class="truncate text-xs font-semibold text-brand-dark/80">Vul het aanvraagformulier in</span>
     </span>
     <Icon name="arrowRight" class="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
   </a>
@@ -44,25 +43,15 @@ import { company } from '@/lib/data';
 </style>
 
 <script>
-  import { company } from '@/lib/data';
-  import { sendLead } from '@/lib/lead';
-
-  let callTrackTimeout: number | undefined;
-
-  document.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement;
-    const callTrigger = target.closest<HTMLElement>('a[href^="tel:"], button[onclick*="tel:"]');
-    if (!callTrigger) return;
-    if (callTrackTimeout) return;
-    callTrackTimeout = window.setTimeout(() => { callTrackTimeout = undefined; }, 5000);
-
-    sendLead({
-      leadType: 'voice_ai',
-      fields: {
-        naam: 'Telefonische Oproep (Klik)',
-        telefoon: company.phone,
-        omschrijving: `Gebeld vanaf pagina: ${window.location.pathname}`,
-      },
-    }).catch(() => undefined);
+  const goToRequest = () => {
+    const root = Array.from(document.querySelectorAll<HTMLElement>('[data-lead-form]')).find(el => el.offsetHeight && el.getClientRects().length);
+    if (!root) return false;
+    document.querySelector<HTMLButtonElement>('[data-mobile-toggle][aria-expanded="true"]')?.click();
+    root.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
+  };
+  document.addEventListener('click', e => {
+    if ((e.target as Element).closest('[data-request-leak]') && goToRequest()) e.preventDefault();
   });
+  if (location.hash === '#lek-aanvraag') requestAnimationFrame(goToRequest);
 </script>

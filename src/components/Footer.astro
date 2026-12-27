@@ -31,7 +31,11 @@ const linkClass = 'text-sm text-slate-300 no-underline transition-colors hover:t
         <ul class="flex flex-col gap-3 text-sm text-slate-200">
           <li class="flex items-center gap-3">
             <Icon name="phone" class="h-4 w-4 shrink-0 text-accent" />
-            <a href={company.phoneLink} class="no-underline hover:text-white">{company.phone}</a>
+            <button type="button" data-callback-request class="hover:text-white">Terugbelverzoek</button>
+          </li>
+          <li class="flex items-center gap-3">
+            <Icon name="whatsapp" class="h-4 w-4 shrink-0 text-accent" />
+            <button type="button" class="btn-whatsapp hover:text-white">WhatsApp</button>
           </li>
           <li class="flex items-center gap-3">
             <Icon name="mail" class="h-4 w-4 shrink-0 text-accent" />

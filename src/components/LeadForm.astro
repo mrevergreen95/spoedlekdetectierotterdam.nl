@@ -314,8 +314,8 @@ const labelClass = 'text-sm font-semibold text-ink';
       >
         <Icon name="phone" class="h-5 w-5 shrink-0 text-[#B91C1C]" />
         <span class="min-w-0 flex-1 text-left">
-          <span class="block text-[15px] font-bold leading-tight text-[#B91C1C]">Terugbelverzoek</span>
-          <span class="block text-xs leading-snug text-gray-600">Andere plek, oorzaak onbekend of liever even bellen? Laat uw gegevens achter.</span>
+          <span class="block text-[15px] font-bold leading-tight text-[#B91C1C]">Spoed? Laat mij terugbellen</span>
+          <span class="block text-xs leading-snug text-gray-600">Vul uw naam en telefoonnummer in.</span>
         </span>
         <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-[#B91C1C]" />
       </button>
@@ -549,10 +549,7 @@ const labelClass = 'text-sm font-semibold text-ink';
           <Icon name="whatsapp" class="h-5 w-5" />
           Bevestig via WhatsApp
         </a>
-        <a href={company.phoneLink} class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-dark px-5 py-3.5 text-base font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary">
-          <Icon name="phone" class="h-4 w-4" />
-          Bel direct
-        </a>
+        
         <button type="button" class="w-full rounded-xl border-2 border-gray-200 bg-white px-5 py-3 text-base font-bold text-ink transition-all duration-200 hover:border-brand-primary hover:text-brand-primary" data-new-request>
           Nieuwe aanvraag
         </button>
@@ -560,23 +557,7 @@ const labelClass = 'text-sm font-semibold text-ink';
     </div>
   </div>
 
-  <div class="flex items-stretch gap-2 border-t border-gray-100 bg-gray-50/80 p-3 sm:p-4" data-form-footer>
-    <a
-      href={company.whatsapp}
-      data-wa-direct
-      class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-success px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
-    >
-      <Icon name="whatsapp" class="h-4 w-4" />
-      WhatsApp
-    </a>
-    <a
-      href={company.phoneLink}
-      class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-dark px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary hover:shadow-md"
-    >
-      <Icon name="phone" class="h-4 w-4" />
-      Bel ons
-    </a>
-  </div>
+  
 </div>
 
 <style>
@@ -754,8 +735,6 @@ const labelClass = 'text-sm font-semibold text-ink';
     const successText = root.querySelector<HTMLElement>('[data-success-text]');
     const successSummary = root.querySelector<HTMLElement>('[data-success-summary]');
     const successNewRequest = root.querySelector<HTMLButtonElement>('[data-new-request]');
-    const formFooter = root.querySelector<HTMLElement>('[data-form-footer]');
-    const callbackButton = root.querySelector<HTMLButtonElement>('[data-callback-request]');
 
     let current = 0;
     let photoData: string | null = null;
@@ -884,7 +863,6 @@ const labelClass = 'text-sm font-semibold text-ink';
       if (whatsappLink) whatsappLink.href = buildWhatsappUrl(naam, postcode);
       success?.classList.remove('hidden');
       success?.classList.add('flex');
-      formFooter?.classList.add('hidden');
       scrollToForm();
     };
 
@@ -984,21 +962,13 @@ const labelClass = 'text-sm font-semibold text-ink';
       success?.classList.add('hidden');
       success?.classList.remove('flex');
       header?.classList.remove('hidden');
-      formFooter?.classList.remove('hidden');
       if (preselectBanner) preselectBanner.classList.toggle('hidden', !usePreselect);
       showStep(0);
     };
 
     successNewRequest?.addEventListener('click', resetForm);
 
-    callbackButton?.addEventListener('click', () => {
-      answers.probleem = 'Andere plek of oorzaak onbekend';
-      hideError();
-      const contactIndex = order.indexOf('contact');
-      if (contactIndex >= 0) {
-        window.setTimeout(() => showStep(contactIndex), 180);
-      }
-    });
+    
 
     root.querySelectorAll<HTMLButtonElement>('[data-option]').forEach((option) => {
       option.addEventListener('click', () => {
@@ -1097,9 +1067,12 @@ const labelClass = 'text-sm font-semibold text-ink';
       const email = String(data.get('email') ?? '').trim();
       const plaats = String(data.get('plaats') ?? '').trim();
       const extraText = String(data.get('omschrijving') ?? '').trim();
-      const omschrijving = answers.duur
-        ? [extraText, `Sinds: ${answers.duur}`].filter(Boolean).join('. ')
-        : extraText;
+      const omschrijving = [
+        answers.probleem && `Plek: ${answers.probleem}`,
+        answers.pand && `Pand: ${answers.pand}`,
+        answers.urgentie && `Klacht: ${answers.urgentie}`,
+        answers.duur && `Sinds: ${answers.duur}`, extraText,
+      ].filter(Boolean).join('\n');
 
       if (!naam) return showError('Vul uw naam in.');
       if (!isValidDutchPhone(telefoon)) return showError('Vul een geldig Nederlands telefoonnummer in.');
@@ -1127,7 +1100,7 @@ const labelClass = 'text-sm font-semibold text-ink';
         writeStoredContact({ naam, telefoon, email, plaats, postcode });
         showSuccess({ naam, postcode });
       } catch {
-        showError(`Er ging iets mis bij het verzenden. Probeer het opnieuw of bel ons op ${company.phone}.`);
+        showError(`Er ging iets mis bij het verzenden. Probeer het opnieuw.`);
       } finally {
         setSubmitting(false);
       }
